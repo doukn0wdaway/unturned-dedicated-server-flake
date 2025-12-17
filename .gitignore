@@ -7,3 +7,4 @@ server/**
 
 # Разрешаем конкретный файл
 !server/Servers/server1/Server/Commands.dat.example
+!server/start.sh

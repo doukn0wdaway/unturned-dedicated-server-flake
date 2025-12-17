@@ -12,7 +12,7 @@
         pkgs = import nixpkgs {
           inherit system;
           config = {
-            allowUnfree = true; # <--- enable unfree packages
+            allowUnfree = true;
           };
         };
       in
@@ -22,11 +22,17 @@
             buildInputs = with pkgs;[
               steamcmd
               steam-run
+              steam
             ];
 
-            shellHook = ''
-              alias update_server="steamcmd +force_install_dir \"$(pwd)\"/server +login anonymous +app_update 1110390 validate +exit"
-            '';
+            shellHook =
+              let
+                flakeRoot = toString ./.; # корень флейка
+              in
+              ''
+                ls ${flakeRoot}/server
+                alias update_server="steamcmd +force_install_dir \"${flakeRoot}/server\" +login anonymous +app_update 1110390 validate +exit"
+              '';
           };
       });
 }

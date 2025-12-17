@@ -1,0 +1,9 @@
+server/**
+
+# Разрешаем папки, чтобы Git видел путь к файлу
+!server/Servers/
+!server/Servers/server1/
+!server/Servers/server1/Server/
+
+# Разрешаем конкретный файл
+!server/Servers/server1/Server/Commands.dat.example
